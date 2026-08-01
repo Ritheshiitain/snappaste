@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── shadcn/ui CSS variables (dark theme) ─────────────────── */
+@layer base {
+  :root {
+    --background: 222 47% 11%;       /* #0F172A */
+    --foreground: 210 40% 98%;       /* #F8FAFC */
+    --card: 217 33% 17%;             /* #1E293B */
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 142 71% 45%;          /* #22C55E green */
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 24%;        /* #334155 */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 24%;
+    --muted-foreground: 215 20% 65%; /* #94A3B8 */
+    --accent: 217 33% 24%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;        /* red */
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 24%;
+    --input: 217 33% 24%;
+    --ring: 142 71% 45%;
+    --radius: 0.625rem;
+  }
+}
+
+/* ── Base styles ──────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-brand-text font-body antialiased;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 50% -10%, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.95) 55%, rgba(2, 6, 23, 1) 100%),
+      radial-gradient(circle at 1px 1px, rgba(51, 65, 85, 0.35) 1px, transparent 0);
+    background-size: 100% 100%, 28px 28px;
+    background-attachment: fixed;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0F172A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(34, 197, 94, 0.3);
+    color: #F8FAFC;
+  }
+}
+
+/* ── Component utilities ──────────────────────────────────── */
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-brand-card border border-brand-border rounded-xl;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.6));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Green glow button */
+  .btn-primary {
+    @apply bg-brand-accent text-brand-bg font-heading font-semibold rounded-lg px-6 py-3 
+           transition-all duration-200 hover:bg-brand-accent-muted 
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent
+           active:scale-[0.97] cursor-pointer;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 28px rgba(34, 197, 94, 0.4);
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-brand-muted font-body rounded-lg px-4 py-2 
+           border border-brand-border hover:border-brand-accent hover:text-brand-text
+           transition-all duration-200 cursor-pointer;
+  }
+
+  /* Code editor textarea */
+  .code-editor {
+    @apply font-mono text-sm bg-transparent text-brand-text 
+           resize-none outline-none w-full leading-6;
+    tab-size: 2;
+    caret-color: #22C55E;
+  }
+
+  /* Language badge */
+  .lang-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium
+           bg-brand-border text-brand-accent border border-brand-accent/20;
+  }
+
+  /* Glow text */
+  .glow-text {
+    text-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply bg-brand-border rounded animate-shimmer;
+    background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
+    background-size: 200% 100%;
+  }
+
+  /* Paste line-number gutter layout */
+  .editor-wrapper {
+    @apply flex gap-0 overflow-hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+
+  .line-numbers {
+    @apply select-none text-right pr-4 text-brand-muted/50 shrink-0;
+    min-width: 3rem;
+    counter-reset: linenumber;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .line-numbers span {
+    @apply block;
+    counter-increment: linenumber;
+    line-height: 1.5rem;
+  }
+}
+
+/* ── Page transition helper ───────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* ── Premium Gold theme variables override ────────────────── */
+.theme-gold {
+  --primary: 47 95% 49%;          /* Gold color #EAB308 */
+  --ring: 47 95% 49%;
+  --primary-foreground: 222 47% 11%;
+}
+.theme-gold .text-brand-accent {
+  color: #EAB308 !important;
+}
+.theme-gold .glow-text {
+  text-shadow: 0 0 30px rgba(234, 179, 8, 0.6);
+}
+.theme-gold .bg-brand-accent {
+  background-color: #EAB308 !important;
+}
+.theme-gold .bg-brand-accent\/10 {
+  background-color: rgba(234, 179, 8, 0.1) !important;
+}
+.theme-gold .border-brand-accent\/30 {
+  border-color: rgba(234, 179, 8, 0.3) !important;
+}
+.theme-gold .border-brand-accent\/20 {
+  border-color: rgba(234, 179, 8, 0.2) !important;
+}
+.theme-gold .border-brand-accent\/40 {
+  border-color: rgba(234, 179, 8, 0.4) !important;
+}
+.theme-gold .hover\:border-brand-accent\/40:hover {
+  border-color: rgba(234, 179, 8, 0.4) !important;
+}
+.theme-gold .text-brand-accent\/70 {
+  color: rgba(234, 179, 8, 0.7) !important;
+}
+.theme-gold .btn-primary {
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.25);
+  background-color: #EAB308 !important;
+}
+.theme-gold .btn-primary:hover {
+  box-shadow: 0 0 28px rgba(234, 179, 8, 0.4);
+}
+.theme-gold .code-editor {
+  caret-color: #EAB308;
+}
+.theme-gold ::selection {
+  background: rgba(234, 179, 8, 0.3);
+}
+
+/* ── Leaflet custom styles ────────────────────────────────── */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background: rgba(15, 23, 42, 0.9) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  color: #F8FAFC !important;
+}
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0 !important;
+}
+.custom-leaflet-popup .leaflet-popup-tip {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.custom-leaflet-popup .leaflet-popup-close-button {
+  color: rgba(148, 163, 184, 0.8) !important;
+  padding: 8px !important;
+  right: 4px !important;
+  top: 4px !important;
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+}
+.leaflet-pane {
+  z-index: 1 !important;
+}
+.leaflet-top, .leaflet-bottom {
+  z-index: 2 !important;
+}

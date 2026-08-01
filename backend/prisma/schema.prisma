@@ -1,0 +1,52 @@
+// SnapPaste Prisma Schema
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A SnapPaste paste object — stores code/text with metadata
+model Paste {
+  /// UUID primary key
+  id String @id @default(uuid())
+
+  /// Optional display title
+  title String?
+
+  /// The paste content (required)
+  content String
+
+  /// Programming language for syntax highlighting
+  language String @default("plaintext")
+
+  /// Random token generated client-side; authorizes deletion (not a real auth system)
+  ownerToken String
+
+  /// Creation timestamp
+  createdAt DateTime @default(now())
+
+  /// Optional expiry — null means "never expires"
+  expiresAt DateTime?
+
+  /// View counter, incremented on each GET /api/pastes/:id
+  views Int @default(0)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([expiresAt])
+}
+
+/// A MapMessage dropped on the strangers map
+model MapMessage {
+  id        String   @id @default(uuid())
+  message   String
+  cardStyle String   @default("gold")
+  emoji     String   @default("✉️")
+  lat       Float
+  lng       Float
+  createdAt DateTime @default(now())
+}

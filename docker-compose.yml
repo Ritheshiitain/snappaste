@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+  # ─────────────────────────────────────────
+  # PostgreSQL database
+  # ─────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: snappaste-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: snappaste
+      POSTGRES_PASSWORD: snappaste_secret
+      POSTGRES_DB: snappaste
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U snappaste -d snappaste"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    ports:
+      - "5432:5432"   # Exposed for local development inspection
+
+  # ─────────────────────────────────────────
+  # SnapPaste API backend
+  # ─────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: snappaste-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override DATABASE_URL to point at the Docker postgres service
+      DATABASE_URL: "postgresql://snappaste:snappaste_secret@postgres:5432/snappaste?schema=public"
+      PORT: "4000"
+      NODE_ENV: "production"
+      FRONTEND_ORIGIN: "http://localhost"
+    # Run migrations THEN start the server
+    # prisma generate was already run at Docker build time; this only applies migrations.
+    command: sh -c "npx prisma migrate deploy && node dist/server.js"
+    ports:
+      - "4000:4000"   # Exposed for direct API access during development
+
+  # ─────────────────────────────────────────
+  # SnapPaste frontend (Vite → Nginx)
+  # ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: snappaste-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:
+    name: snappaste_pgdata
