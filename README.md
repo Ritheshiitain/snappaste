@@ -2,7 +2,12 @@
 
 > **Instant, syntax-highlighted code & text sharing.** Zero friction, no account required.
 
-![SnapPaste Hero](./screenshots/hero.png)
+## Live Demo
+- **App**: https://snappaste-web.onrender.com
+- **API Docs (Swagger)**: https://snappaste-api.onrender.com/api-docs
+- **Health Check**: https://snappaste-api.onrender.com/health
+
+Note: hosted on Render's free tier — the backend may take 30-60 seconds to wake up on the first request after a period of inactivity.
 
 ---
 
@@ -49,6 +54,12 @@ snappaste/
 │   └── nginx.conf
 └── docker-compose.yml
 ```
+
+---
+
+## Architecture
+
+See ARCHITECTURE.md for the full system design writeup and diagram.
 
 ---
 
@@ -110,6 +121,12 @@ docker compose down -v
 
 ---
 
+## Deployment
+
+This application is deployed on Render: the frontend is hosted as a Static Site, the backend runs as a Docker Web Service, and PostgreSQL is provisioned as a managed Render database. A `render.yaml` Blueprint exists at the root of the repository to define this infrastructure-as-code.
+
+---
+
 ## API Endpoint Summary
 
 | Method | Path | Description | Auth |
@@ -153,16 +170,6 @@ FRONTEND_ORIGIN=http://localhost:5173
 ```
 
 > **Docker Compose overrides** `DATABASE_URL` and `FRONTEND_ORIGIN` automatically — you only need the file to exist.
-
----
-
-## Screenshots
-
-> _Add screenshots here after first run_
-
-| Home | Paste View | Browse |
-|------|-----------|--------|
-| ![Home](./screenshots/home.png) | ![View](./screenshots/view.png) | ![Browse](./screenshots/browse.png) |
 
 ---
 
